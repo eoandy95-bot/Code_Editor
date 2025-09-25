@@ -1,0 +1,76 @@
+/* ===== 스코프: #chord-app ===== */
+#chord-app, #chord-app * { box-sizing: border-box; }
+#chord-app{
+  --bg-0:#0a0c12; --bg-1:#0e1220; --panel:#111628; --card:#0f1528;
+  --text:#e6e6f0; --muted:#9aa4b2; --line:#28324a; --line-soft:#1c2440; --accent:#76baff;
+  color:var(--text);
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial,Apple SD Gothic Neo,Noto Sans KR,"맑은 고딕",sans-serif;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, #0f1830 0%, transparent 60%),
+    radial-gradient(1000px 500px at 90% 0%, #0b1430 0%, transparent 50%),
+    linear-gradient(180deg, var(--bg-0) 0%, #070a10 100%);
+  min-height:100vh; line-height:1.35; padding-bottom:24px;
+}
+
+/* 헤더/컨트롤 */
+.app-header{padding:24px 18px 8px}
+.app-header h1{margin:0 0 8px;font-weight:800}
+.sub{margin:0;color:var(--muted)}
+.controls{background:var(--panel);border-top:1px solid var(--line-soft);
+  border-bottom:1px solid var(--line-soft);padding:18px;box-shadow:0 6px 16px rgba(0,0,0,.35) inset}
+.row{display:flex;gap:12px;align-items:center;margin-bottom:12px}
+button{border:1px solid var(--line);background:#101733;color:var(--text);
+  padding:10px 14px;border-radius:12px;cursor:pointer}
+button.primary{background:#162349;border-color:#28427a}
+button.ghost{background:transparent;border-color:var(--line)}
+.status{margin-left:auto;display:flex;gap:16px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(5,minmax(150px,1fr));gap:12px}
+.controls label{display:grid;gap:6px;font-size:14px;color:var(--muted)}
+.controls input[type="range"],.controls input[type="number"],.controls select{
+  width:100%;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:#0f1530;color:var(--text)
+}
+
+/* 시퀀서 & 8열 그리드 */
+.sequencer{padding:18px}
+.seq-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.seq-tools{display:flex;gap:8px;align-items:center}
+.bars{
+  display:grid;grid-template-columns:repeat(8,1fr);gap:14px;align-items:start;width:100%;
+  background:rgba(10,14,24,.55);border:1px solid var(--line-soft);border-radius:14px;
+  padding:14px;box-shadow:0 10px 30px rgba(0,0,0,.35) inset
+}
+
+/* 마디 카드 */
+.bar{
+  position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:12px 12px 56px; box-shadow:0 10px 22px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.03) inset
+}
+.bar-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
+.bar-title{font-weight:800;color:var(--muted)}
+.bar-actions{display:flex;gap:8px}
+.icon-btn{height:28px;padding:0 10px;border-radius:8px;border:1px solid #2a3350;background:#262b45;color:#d5ddf0;cursor:pointer}
+.icon-btn.danger{background:#3a2430;border-color:#6a3a4a}
+
+/* 박 행 */
+.beat-row{display:grid;grid-template-columns:46px 1fr;gap:8px;align-items:start;margin-top:8px}
+.beat-label{
+  height:36px;display:grid;place-items:center;font-size:12px;color:#8ea0b8;
+  background:var(--bg-1);border:1px solid var(--line);border-radius:10px
+}
+.beat-row.active .beat-label{color:var(--text);border-color:var(--accent);background:rgba(118,186,255,.12)}
+.beat-content{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+
+/* 슬롯(칩/에디트) - 박당 1개 고정 */
+.slot{display:flex;align-items:center;gap:6px}
+.slot .chip{
+  padding:8px 10px;border-radius:10px;border:1px solid var(--line);
+  background:#0e1636;color:var(--text);min-width:88px;text-align:center
+}
+.slot .edit{display:none;gap:6px}
+.bar.editing .slot .chip{display:none}
+.bar.editing .slot .edit{display:flex}
+.slot.active .chip{outline:2px solid rgba(118,186,255,.5)}
+
+/* 반응형 */
+@media (max-width:900px){ .bars{grid-template-columns:repeat(2,1fr)} }
+@media (min-width:901px) and (max-width:1280px){ .bars{grid-template-columns:repeat(4,1fr)} }

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8" />
+  <title>코드(화음) 연주 웹앱 – 저장/불러오기</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <!-- 반드시 style.css -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="chord-app">
+    <header class="app-header">
+      <h1>코드(화음) 연주 웹앱</h1>
+      <p class="sub">가로 8마디 · 1박부터 편집 · 박 +/− · 타이(연속 코드 지속) · 마디 +/🗑 · 저장/불러오기</p>
+    </header>
+
+    <section class="controls">
+      <div class="row">
+        <button id="playBtn" class="primary">▶ 재생</button>
+        <button id="stopBtn">■ 정지</button>
+        <div class="status">
+          <span>마디: <strong id="barNow">1</strong></span>
+          <span>박자: <strong id="beatNow">1</strong> / 4</span>
+          <span>Now: <strong id="nowChord">—</strong></span>
+        </div>
+      </div>
+
+      <div class="grid">
+        <label>템포 (BPM)
+          <input type="range" id="tempo" min="40" max="220" value="100">
+          <input type="number" id="tempoNum" min="40" max="220" value="100">
+        </label>
+        <label>악기(파형)
+          <select id="instrument">
+            <option value="sine">Sine</option>
+            <option value="triangle">Triangle</option>
+            <option value="square">Square</option>
+            <option value="sawtooth">Sawtooth</option>
+          </select>
+        </label>
+        <label>전체 볼륨
+          <input type="range" id="masterGain" min="0" max="1" step="0.01" value="0.4">
+        </label>
+        <label>어택(Attack, s)
+          <input type="number" id="attack" min="0" max="2" step="0.01" value="0.02">
+        </label>
+        <label>릴리즈(Release, s)
+          <input type="number" id="release" min="0" max="3" step="0.01" value="0.8">
+        </label>
+      </div>
+    </section>
+
+    <section class="sequencer">
+      <div class="seq-head">
+        <h2>마디 설정</h2>
+        <div class="seq-tools">
+          <button id="downloadBtn" class="ghost">💾 다운로드</button>
+          <button id="loadBtn" class="ghost">📂 불러오기</button>
+          <input id="fileInput" type="file" accept="application/json" hidden>
+          <button id="addBarBtn" class="ghost">+ 마디 추가</button>
+        </div>
+      </div>
+      <div id="bars" class="bars"></div>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
